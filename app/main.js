@@ -7,6 +7,7 @@ const rl = readline.createInterface({
 });
 
 // TODO: Uncomment the code below to pass the first stage
+const commands=["echo","exit","type"];
 function ask(){
   rl.question("$ ",(userResponse)=>{
     if (userResponse=='exit'){
@@ -15,6 +16,16 @@ function ask(){
     else if (userResponse.substring(0,5)=='echo '){
       console.log(userResponse.substring(5));
       ask();
+    }
+    else if (userResponse.substring(0,5)=='type '){
+      if (commands.includes(userResponse.substring(5))){
+        console.log(`${userResponse.substring(5)} is a shell builtin`);
+        ask();
+      }
+      else{
+        console.log(`${userResponse.substring(5)}: not found`);
+        ask();
+      }
     }
     else{
       console.log(`${userResponse}: command not found`);
