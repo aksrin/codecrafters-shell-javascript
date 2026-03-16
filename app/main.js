@@ -10,7 +10,7 @@ const rl = readline.createInterface({
 function ask(){
   rl.question("$ ",(userResponse)=>{
     if (userResponse=='exit'){
-
+      process.exit()
     }
     else{
       console.log(`${userResponse}: command not found`);
