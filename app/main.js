@@ -7,8 +7,10 @@ const rl = readline.createInterface({
 });
 
 // TODO: Uncomment the code below to pass the first stage
-while(true){
+function ask(){
   rl.question("$ ",(userResponse)=>{
     console.log(`${userResponse}: command not found`);
+    ask();
   });
 }
+ask();
