@@ -12,6 +12,10 @@ function ask(){
     if (userResponse=='exit'){
       process.exit()
     }
+    else if (userResponse.substring(0,5)=='echo '){
+      console.log(userResponse.substring(5));
+      ask();
+    }
     else{
       console.log(`${userResponse}: command not found`);
       ask();
