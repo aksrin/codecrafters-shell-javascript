@@ -31,7 +31,7 @@ function ask(){
         for (const element of paths){
           let filenames=fs.readdirSync(element);
           for (const fileName of filenames){
-            if ((fileName.name==userResponse.substring(5)) && (fs.access(file, fs.constants.X_OK))){
+            if ((fileName.name==userResponse.substring(5)) && (fs.access(path.join(element,fileName.name), fs.constants.X_OK))){
               foundExecutableFile=true;
               console.log(`${userResponse.substring(5)} is ${element}/${fileName}`);
               ask();
