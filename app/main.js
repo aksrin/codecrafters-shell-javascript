@@ -1,4 +1,7 @@
+const path = require("path");
 const readline = require("readline");
+const process=require("process");
+const fs=require("fs");
 
 const rl = readline.createInterface({
   input: process.stdin,
@@ -23,8 +26,22 @@ function ask(){
         ask();
       }
       else{
-        console.log(`${userResponse.substring(5)}: not found`);
-        ask();
+        let foundExecutableFile=false;
+        const paths=process.env.PATH.split(path.delimiter);
+        for (const element of paths){
+          let filenames=fs.readdirSync(element);
+          for (const fileName of filenames){
+            if ((fileName.name==userResponse.substring(5)) && (fs.access(file, fs.constants.X_OK))){
+              foundExecutableFile=true;
+              console.log(`${userResponse.substring(5)} is ${element}/${fileName}`);
+              ask();
+            }
+          }
+        }
+        if(foundExecutableFile==false){
+          console.log(`${userResponse.substring(5)}: not found`);
+          ask();
+        }
       }
     }
     else{
