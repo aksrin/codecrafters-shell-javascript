@@ -32,10 +32,12 @@ function ask(){
           try{
             let filenames=fs.readdirSync(element);
             for (const fileName of filenames){
-              if ((fileName==userResponse.substring(5)) && (fs.access(path.join(element,fileName), fs.constants.X_OK))){
+              if ((fileName==userResponse.substring(5))){
+                fs.accessSync(path.join(element,fileName), fs.constants.X_OK);
                 foundExecutableFile=true;
                 console.log(`${userResponse.substring(5)} is ${element}/${fileName}`);
                 ask();
+                return;
               }
             }
           }
