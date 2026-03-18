@@ -29,14 +29,17 @@ function ask(){
         let foundExecutableFile=false;
         const paths=process.env.PATH.split(path.delimiter);
         for (const element of paths){
-          let filenames=fs.readdirSync(element);
-          for (const fileName of filenames){
-            if ((fileName.name==userResponse.substring(5)) && (fs.access(path.join(element,fileName.name), fs.constants.X_OK))){
-              foundExecutableFile=true;
-              console.log(`${userResponse.substring(5)} is ${element}/${fileName}`);
-              ask();
+          try{
+            let filenames=fs.readdirSync(element);
+            for (const fileName of filenames){
+              if ((fileName==userResponse.substring(5)) && (fs.access(path.join(element,fileName), fs.constants.X_OK))){
+                foundExecutableFile=true;
+                console.log(`${userResponse.substring(5)} is ${element}/${fileName}`);
+                ask();
+              }
             }
           }
+          catch{}
         }
         if(foundExecutableFile==false){
           console.log(`${userResponse.substring(5)}: not found`);
