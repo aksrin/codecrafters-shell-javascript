@@ -1,6 +1,7 @@
 const path = require("path");
 const readline = require("readline");
 const process=require("process");
+const child_process=require("child_process");
 const fs=require("fs");
 
 const rl = readline.createInterface({
@@ -50,6 +51,23 @@ function ask(){
       }
     }
     else{
+      const paths=process.env.PATH.split(path.delimiter);
+      for (const element of paths){
+        try{
+          let filenames=fs.readdirSync(element);
+          for (const fileName of filenames){
+            if ((fileName==userResponse.split(" ")[0])){
+              fs.accessSync(path.join(element,fileName), fs.constants.X_OK);
+              foundExecutableFile=true;
+              commandArguments=userResponse.split(" ").shift()
+              child_process.execFile(`${element}/${fileName}`,commandArguments);
+              ask();
+              return;
+            }
+          }
+        }
+        catch{}
+      }
       console.log(`${userResponse}: command not found`);
       ask();
     }
