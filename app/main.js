@@ -60,7 +60,7 @@ function ask(){
               fs.accessSync(path.join(element,fileName), fs.constants.X_OK);
               foundExecutableFile=true;
               commandArguments=userResponse.split(" ").shift()
-              child_process.execFile(`${element}/${fileName}`,commandArguments);
+              child_process.spawn(`${element}/${fileName}`,commandArguments);
               ask();
               return;
             }
