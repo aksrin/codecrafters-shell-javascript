@@ -64,8 +64,8 @@ function ask(){
               commandRun.stdout.on("data",(data)=>{process.stdout.write(data.toString())});
               commandRun.on('close',()=>{
                 ask();
-                return;
               })
+              return;
             }
           }
         }
