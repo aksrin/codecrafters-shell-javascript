@@ -61,9 +61,11 @@ function ask(){
               let commandArguments=userResponse.split(" ").slice(1);
               let commandRun=child_process.spawn(`${element}/${fileName}`,commandArguments);
               commandRun.stderr.on("data", (error)=>{console.log(error)});
-              commandRun.stdout.on("data",(data)=>{console.log(data.toString())});
-              ask();
-              return;
+              commandRun.stdout.on("data",(data)=>{process.stdout.write(data.toString())});
+              commandRun.on('close',()=>{
+                ask();
+                return;
+              })
             }
           }
         }
