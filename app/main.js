@@ -58,9 +58,10 @@ function ask(){
           for (const fileName of filenames){
             if ((fileName==userResponse.split(" ")[0])){
               fs.accessSync(path.join(element,fileName), fs.constants.X_OK);
-              foundExecutableFile=true;
-              commandArguments=userResponse.split(" ").shift()
-              child_process.spawn(`${element}/${fileName}`,commandArguments);
+              let commandArguments=userResponse.split(" ").slice(1);
+              let commandRun=child_process.spawn(`${element}/${fileName}`,commandArguments);
+              commandRun.stderr.on("data", (error)=>{console.log(error)});
+              commandRun.stdout.on("data",(data)=>{console.log(data.toString())});
               ask();
               return;
             }
