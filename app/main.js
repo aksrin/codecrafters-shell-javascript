@@ -59,7 +59,7 @@ function ask(){
             if ((fileName==userResponse.split(" ")[0])){
               fs.accessSync(path.join(element,fileName), fs.constants.X_OK);
               let commandArguments=userResponse.split(" ").slice(1);
-              let commandRun=child_process.spawn(`${element}/${fileName}`,commandArguments);
+              let commandRun=child_process.spawn(fileName,commandArguments,{cwd: element});
               commandRun.stderr.on("data", (error)=>{console.log(error)});
               commandRun.stdout.on("data",(data)=>{process.stdout.write(data.toString())});
               commandRun.on('close',()=>{
