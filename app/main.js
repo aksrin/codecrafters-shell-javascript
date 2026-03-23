@@ -11,7 +11,7 @@ const rl = readline.createInterface({
 });
 
 // TODO: Uncomment the code below to pass the first stage
-const commands=["echo","exit","type","pwd"];
+const commands=["echo","exit","type","pwd","cd"];
 function ask(){
   rl.question("$ ",(userResponse)=>{
     if (userResponse=='exit'){
@@ -53,6 +53,16 @@ function ask(){
     else if (userResponse=='pwd'){
       console.log(process.cwd());
       ask();
+    }
+    else if (userResponse.substring(0,3)=='cd '){
+      if(fs.existsSync(userResponse.substring(3))){
+        process.chdir(userResponse.substring(3));
+        ask();
+      }
+      else{
+        console.log(`cd: ${userResponse.substring(3)}: No such file or directory`);
+        ask();
+      }
     }
     else{
       const paths=process.env.PATH.split(path.delimiter);
