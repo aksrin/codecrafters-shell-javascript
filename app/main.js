@@ -55,7 +55,11 @@ function ask(){
       ask();
     }
     else if (userResponse.substring(0,3)=='cd '){
-      if(fs.existsSync(userResponse.substring(3))){
+      if (userResponse.substring(3)=='~'){
+        process.chdir(process.env.HOME);
+        ask();
+      }
+      else if(fs.existsSync(userResponse.substring(3))){
         process.chdir(userResponse.substring(3));
         ask();
       }
