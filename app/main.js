@@ -50,6 +50,10 @@ function ask(){
         }
       }
     }
+    else if (userResponse=='pwd'){
+      console.log(process.cwd());
+      ask();
+    }
     else{
       const paths=process.env.PATH.split(path.delimiter);
       for (const element of paths){
