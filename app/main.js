@@ -11,7 +11,7 @@ const rl = readline.createInterface({
 });
 
 // TODO: Uncomment the code below to pass the first stage
-const commands=["echo","exit","type"];
+const commands=["echo","exit","type","pwd"];
 function ask(){
   rl.question("$ ",(userResponse)=>{
     if (userResponse=='exit'){
