@@ -50,12 +50,16 @@ function extractTerms(phrase){
 const commands=["echo","exit","type","pwd","cd"];
 function ask(){
   rl.question("$ ",(userResponse)=>{
+    if (extractTerms(userResponse)==-1){
+      console.log(`${userResponse}: command not found`);
+      ask();
+    }
     let terms = extractTerms(userResponse);
     if (userResponse=='exit'){
       process.exit()
     }
     else if (terms[0]=='echo'){
-      console.log(terms[1]);
+      console.log(terms.join(' '));
       ask();
     }
     else if (terms[0]=='type'){
