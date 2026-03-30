@@ -13,7 +13,7 @@ const rl = readline.createInterface({
 function extractTerms(phrase){
   let i=0;
   let terms=[];
-  let lastTermQuoted=False;
+  let lastTermQuoted=false;
   while(i<phrase.length){
     if(phrase.charAt(i)=="'"){
       let nextQuote=phrase.slice(i+1).indexOf("'");
@@ -37,7 +37,7 @@ function extractTerms(phrase){
     }
     else if(phrase.charAt(i)==' '){
       i=i+1;
-      lastTermQuoted=False;
+      lastTermQuoted=false;
       continue;
     }
     else{
@@ -53,7 +53,7 @@ function extractTerms(phrase){
       if (term.indexOf("''")!==-1){
         term=term.slice(0,term.indexOf("''"))+term.slice(term.indexOf("''")+2);        
       }
-      lastTermQuoted=False;
+      lastTermQuoted=false;
       terms.push(term);
       if(nextSpace==i){
         return(terms);
