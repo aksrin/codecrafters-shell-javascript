@@ -46,7 +46,12 @@ function extractTerms(phrase){
         term=term.slice(0,term.indexOf("''"))+term.slice(term.indexOf("''")+2);        
       }
       terms.push(term);
-      i=nextSpace+1;
+      if(nextSpace==i){
+        return(terms);
+      }
+      else{
+        i=nextSpace+1;
+      }
     }
   }
   return(terms);
