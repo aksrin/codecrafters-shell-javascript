@@ -64,6 +64,12 @@ function extractTerms(phrase){
       lastTermDoubleQuoted=false;
       continue;
     }
+    else if(phrase.charAt(i)=='\\'){
+      i=i+1;
+      lastTermQuoted=false;
+      lastTermDoubleQuoted=false;
+      continue;
+    }
     else{
       let nextSpace=phrase.slice(i+1).indexOf(' ');
       nextSpace=nextSpace+i+1;
@@ -79,6 +85,9 @@ function extractTerms(phrase){
       }
       if (term.indexOf('""')!==-1){
         term=term.slice(0,term.indexOf('""'))+term.slice(term.indexOf('""')+2);        
+      }
+      if (term.indexOf('\\')!==-1){
+        term=term.slice(0,term.indexOf('\\'))+term.slice(term.indexOf('\\')+1);        
       }
       lastTermQuoted=false;
       lastTermDoubleQuoted=false;
