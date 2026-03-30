@@ -10,20 +10,57 @@ const rl = readline.createInterface({
   prompt: "$ ",
 });
 
+function extractTerms(phrase){
+  let i=0;
+  let terms=[];
+  while(i<phrase.length){
+    if(phrase.charAt(i)=="'"){
+      let nextQuote=phrase.slice(i+1).indexOf("'");
+      if (nextQuote==-1){
+        return(-1);
+      }
+      if (nextQuote==0){
+        i=i+2;
+        continue;
+      }
+      nextQuote=nextQuote+i+1;
+      terms.push(phrase.slice(i+1,nextQuote));
+      i=nextQuote+1;
+      continue;
+    }
+    else if(phrase.charAt(i)==' '){
+      i=i+1;
+      continue;
+    }
+    else{
+      let nextSpace=phrase.slice(i+1).indexOf(' ');
+      nextSpace=nextSpace+i+1;
+      let term=phrase.slice(i,nextSpace);
+      if (term.indexOf("''")!==-1){
+        term=term.slice(0,term.indexOf("''"))+term.slice(term.indexOf("''")+2);        
+      }
+      terms.push(term);
+      i=nextSpace+1;
+    }
+  }
+  return(terms);
+}
+
 // TODO: Uncomment the code below to pass the first stage
 const commands=["echo","exit","type","pwd","cd"];
 function ask(){
   rl.question("$ ",(userResponse)=>{
+    let terms = extractTerms(userResponse);
     if (userResponse=='exit'){
       process.exit()
     }
-    else if (userResponse.substring(0,5)=='echo '){
-      console.log(userResponse.substring(5));
+    else if (terms[0]=='echo'){
+      console.log(terms[1]);
       ask();
     }
-    else if (userResponse.substring(0,5)=='type '){
-      if (commands.includes(userResponse.substring(5))){
-        console.log(`${userResponse.substring(5)} is a shell builtin`);
+    else if (terms[0]=='type'){
+      if (commands.includes(terms[1])){
+        console.log(`${terms[1]} is a shell builtin`);
         ask();
       }
       else{
@@ -33,10 +70,10 @@ function ask(){
           try{
             let filenames=fs.readdirSync(element);
             for (const fileName of filenames){
-              if ((fileName==userResponse.substring(5))){
+              if ((fileName==terms[1])){
                 fs.accessSync(path.join(element,fileName), fs.constants.X_OK);
                 foundExecutableFile=true;
-                console.log(`${userResponse.substring(5)} is ${element}/${fileName}`);
+                console.log(`${terms[1]} is ${element}/${fileName}`);
                 ask();
                 return;
               }
@@ -45,7 +82,7 @@ function ask(){
           catch{}
         }
         if(foundExecutableFile==false){
-          console.log(`${userResponse.substring(5)}: not found`);
+          console.log(`${terms[1]}: not found`);
           ask();
         }
       }
@@ -54,17 +91,17 @@ function ask(){
       console.log(process.cwd());
       ask();
     }
-    else if (userResponse.substring(0,3)=='cd '){
-      if (userResponse.substring(3)=='~'){
+    else if (terms[0]=='cd'){
+      if (terms[1]=='~'){
         process.chdir(process.env.HOME);
         ask();
       }
-      else if(fs.existsSync(userResponse.substring(3))){
-        process.chdir(userResponse.substring(3));
+      else if(fs.existsSync(terms[1])){
+        process.chdir(terms[1]);
         ask();
       }
       else{
-        console.log(`cd: ${userResponse.substring(3)}: No such file or directory`);
+        console.log(`cd: ${terms[1]}: No such file or directory`);
         ask();
       }
     }
@@ -74,9 +111,9 @@ function ask(){
         try{
           let filenames=fs.readdirSync(element);
           for (const fileName of filenames){
-            if ((fileName==userResponse.split(" ")[0])){
+            if ((fileName==terms[0])){
               fs.accessSync(path.join(element,fileName), fs.constants.X_OK);
-              let commandArguments=userResponse.split(" ").slice(1);
+              let commandArguments=terms.slice(1);
               let commandRun=child_process.spawn(fileName,commandArguments,{cwd: element});
               commandRun.stderr.on("data", (error)=>{console.log(error)});
               commandRun.stdout.on("data",(data)=>{process.stdout.write(data.toString())});
