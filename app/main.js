@@ -40,7 +40,7 @@ function extractTerms(phrase){
         term=term.slice(0,term.indexOf("''"))+term.slice(term.indexOf("''")+2);        
       }
       terms.push(term);
-      i=nextSpace+1;
+      i=nextSpace;
     }
   }
   return(terms);
