@@ -59,7 +59,7 @@ function ask(){
       process.exit()
     }
     else if (terms[0]=='echo'){
-      console.log(terms.join(' '));
+      console.log(terms.slice(1).join(' '));
       ask();
     }
     else if (terms[0]=='type'){
