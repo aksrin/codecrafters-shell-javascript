@@ -37,7 +37,7 @@ function extractTerms(phrase){
       lastTermDoubleQuoted=false;
       continue;
     }
-    else if(phrase.charAt(i)=='""'){
+    else if(phrase.charAt(i)=='"'){
       let nextQuote=phrase.slice(i+1).indexOf('"');
       if (nextQuote==-1){
         return(-1);
