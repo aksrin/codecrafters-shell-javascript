@@ -13,6 +13,7 @@ const rl = readline.createInterface({
 function extractTerms(phrase){
   let i=0;
   let terms=[];
+  let lastTermQuoted=False;
   while(i<phrase.length){
     if(phrase.charAt(i)=="'"){
       let nextQuote=phrase.slice(i+1).indexOf("'");
@@ -24,12 +25,19 @@ function extractTerms(phrase){
         continue;
       }
       nextQuote=nextQuote+i+1;
-      terms.push(phrase.slice(i+1,nextQuote));
+      if (lastTermQuoted==true){
+        terms[terms.length-1]=terms[terms.length-1]+phrase.slice(i+1,nextQuote);
+      }
+      else{
+        terms.push(phrase.slice(i+1,nextQuote));
+      }
       i=nextQuote+1;
+      lastTermQuoted=true;
       continue;
     }
     else if(phrase.charAt(i)==' '){
       i=i+1;
+      lastTermQuoted=False;
       continue;
     }
     else{
@@ -45,6 +53,7 @@ function extractTerms(phrase){
       if (term.indexOf("''")!==-1){
         term=term.slice(0,term.indexOf("''"))+term.slice(term.indexOf("''")+2);        
       }
+      lastTermQuoted=False;
       terms.push(term);
       if(nextSpace==i){
         return(terms);
