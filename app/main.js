@@ -14,6 +14,7 @@ function extractTerms(phrase){
   let i=0;
   let terms=[];
   let lastTermQuoted=false;
+  let lastTermDoubleQuoted=false;
   while(i<phrase.length){
     if(phrase.charAt(i)=="'"){
       let nextQuote=phrase.slice(i+1).indexOf("'");
@@ -33,11 +34,34 @@ function extractTerms(phrase){
       }
       i=nextQuote+1;
       lastTermQuoted=true;
+      lastTermDoubleQuoted=false;
+      continue;
+    }
+    else if(phrase.charAt(i)=='""'){
+      let nextQuote=phrase.slice(i+1).indexOf('"');
+      if (nextQuote==-1){
+        return(-1);
+      }
+      if (nextQuote==0){
+        i=i+2;
+        continue;
+      }
+      nextQuote=nextQuote+i+1;
+      if (lastTermDoubleQuoted==true){
+        terms[terms.length-1]=terms[terms.length-1]+phrase.slice(i+1,nextQuote);
+      }
+      else{
+        terms.push(phrase.slice(i+1,nextQuote));
+      }
+      i=nextQuote+1;
+      lastTermQuoted=false;
+      lastTermDoubleQuoted=true;
       continue;
     }
     else if(phrase.charAt(i)==' '){
       i=i+1;
       lastTermQuoted=false;
+      lastTermDoubleQuoted=false;
       continue;
     }
     else{
@@ -53,7 +77,11 @@ function extractTerms(phrase){
       if (term.indexOf("''")!==-1){
         term=term.slice(0,term.indexOf("''"))+term.slice(term.indexOf("''")+2);        
       }
+      if (term.indexOf('""')!==-1){
+        term=term.slice(0,term.indexOf('""'))+term.slice(term.indexOf('""')+2);        
+      }
       lastTermQuoted=false;
+      lastTermDoubleQuoted=false;
       terms.push(term);
       if(nextSpace==i){
         return(terms);
