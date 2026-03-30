@@ -35,12 +35,18 @@ function extractTerms(phrase){
     else{
       let nextSpace=phrase.slice(i+1).indexOf(' ');
       nextSpace=nextSpace+i+1;
-      let term=phrase.slice(i,nextSpace);
+      let term=''
+      if(nextSpace==i){
+        term=phrase.slice(i);
+      }
+      else{
+        term=phrase.slice(i,nextSpace);
+      }
       if (term.indexOf("''")!==-1){
         term=term.slice(0,term.indexOf("''"))+term.slice(term.indexOf("''")+2);        
       }
       terms.push(term);
-      i=nextSpace;
+      i=nextSpace+1;
     }
   }
   return(terms);
