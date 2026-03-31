@@ -87,7 +87,7 @@ function extractTerms(phrase){
       if (term.indexOf('""')!==-1){
         term=term.slice(0,term.indexOf('""'))+term.slice(term.indexOf('""')+2);        
       }
-      term=getRidOfTheBackSlahes(term);
+      term=getRidOfTheBackSlashes(term);
       lastTermQuoted=false;
       lastTermDoubleQuoted=false;
       terms.push(term);
