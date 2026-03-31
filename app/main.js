@@ -10,6 +10,13 @@ const rl = readline.createInterface({
   prompt: "$ ",
 });
 
+function getRidOfTheBackSlashes(term){
+  if (term.indexOf('\\')!==-1){
+    term=term.slice(0,term.indexOf('\\'))+term.charAt(term.indexOf('\\')+1)+getRidOfTheBackSlashes(term.slice(term.indexOf('\\')+2));        
+  }
+  return (term);
+}
+
 function extractTerms(phrase){
   let i=0;
   let terms=[];
@@ -65,9 +72,31 @@ function extractTerms(phrase){
       continue;
     }
     else if(phrase.charAt(i)=='\\'){
-      i=i+1;
+      let nextSpace=phrase.slice(i+1).indexOf(' ');
+      nextSpace=nextSpace+i+1;
+      let term=''
+      if(nextSpace==i){
+        term=phrase.slice(i);
+      }
+      else{
+        term=phrase.slice(i,nextSpace);
+      }
+      if (term.indexOf("''")!==-1){
+        term=term.slice(0,term.indexOf("''"))+term.slice(term.indexOf("''")+2);        
+      }
+      if (term.indexOf('""')!==-1){
+        term=term.slice(0,term.indexOf('""'))+term.slice(term.indexOf('""')+2);        
+      }
+      term=getRidOfTheBackSlahes(term);
       lastTermQuoted=false;
       lastTermDoubleQuoted=false;
+      terms.push(term);
+      if(nextSpace==i){
+        return(terms);
+      }
+      else{
+        i=nextSpace+1;
+      }
       continue;
     }
     else{
@@ -86,9 +115,7 @@ function extractTerms(phrase){
       if (term.indexOf('""')!==-1){
         term=term.slice(0,term.indexOf('""'))+term.slice(term.indexOf('""')+2);        
       }
-      if (term.indexOf('\\')!==-1){
-        term=term.slice(0,term.indexOf('\\'))+term.slice(term.indexOf('\\')+1);        
-      }
+      term=getRidOfTheBackSlashes(term);
       lastTermQuoted=false;
       lastTermDoubleQuoted=false;
       terms.push(term);
